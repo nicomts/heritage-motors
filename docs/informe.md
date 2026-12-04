@@ -1,5 +1,23 @@
 # Resumen Ejecutivo
 
+Heritage Motors necesita una política de reaprovisionamiento para sus componentes críticos y el tamaño de su nuevo almacén central.
+
+Con el método de Winters se pronosticó una demanda de 32.635 autos para los próximos 12 meses: 20.205 Clásicos y 12.430 Vintage. El análisis ABC identificó 6 componentes clase A, que concentran el 81% del valor de uso. Los seis tienen una demanda muy variable (clase Z), así que se gestionan con modelos probabilísticos con stock de seguridad.
+
+Para esos seis componentes se compararon dos políticas:
+
+| | Política A (óptima por costos) | Política B (nivel de servicio del 95%) |
+|---|---:|---:|
+| CTE anual | $10,4 millones | $51,4 millones |
+| Nivel de servicio | 99,1% a 99,8% | 95% |
+| Cambio del CTE con c2 ±30% | −3,5% a +2,5% | ±26,5% |
+| Almacén necesario | 9.708 m³ | 5.537 m³ |
+
+**Recomendaciones:**
+
+- **Política:** la A. Cuesta casi cinco veces menos que la B, da un nivel de servicio más alto y es robusta frente a errores en el costo de agotamiento.
+- **Almacén:** 11.000 m³ para los componentes clase A, que alcanzan para la política A aun con un 15% más de incertidumbre en la demanda.
+
 # Análisis Preliminar
 
 ## 1. Serie de demanda
@@ -111,6 +129,113 @@ Los seis componentes cumplen la condición q̃ ≥ q̂ de Hadley-Whitin, así qu
 
 # Modelos
 
+Las dos políticas usan el modelo probabilístico de revisión continua: cuando el inventario baja hasta el punto de reorden SR, se pide una cantidad q. El costo total esperado por año suma el costo de pedir, el de mantener el inventario y el de los faltantes:
+
+CTE(q, SR) = K·D / q + c1·(q / 2 + SR − E[x]) + c2·D / q · S(SR)
+
+donde S(SR) es la cantidad faltante esperada en cada ciclo, y SR − E[x] es el stock de seguridad (SS).
+
+## 1. Política A: óptima por costos
+
+Los valores de q y SR que minimizan el CTE se calcularon con el algoritmo de Hadley-Whitin: arranca con el EOQ clásico y alterna el cálculo de SR y de q hasta que SR se estabiliza, en 13 a 15 iteraciones. Antes de aplicarlo, se verificó con el ejemplo del apunte de la cátedra, con el que da los mismos resultados.
+
+## 2. Política B: nivel de servicio del 95%
+
+- **q:** el EOQ clásico.
+- **SR:** el que deja un 5% de probabilidad de faltante en cada ciclo (α = 0,05): SR = E[x] + 1,645 · σx.
+- **CTE:** con la misma función que la política A, para que las dos se comparen con el mismo costo.
+
+**Tabla 5.** Comparación de las políticas por componente (q y SS en unidades; CTE en miles de $ por año).
+
+| Componente | q A | q B | SS A | SS B | Nivel de servicio A | CTE A | CTE B |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Carrocería Artesanal de Época | 169 | 50 | 546 | 380 | 99,1% | 2.145 | 6.727 |
+| Motor de Alto Rendimiento V8 | 259 | 82 | 999 | 620 | 99,6% | 2.266 | 12.434 |
+| Motor de Cilindros en Línea Raro | 184 | 56 | 611 | 416 | 99,2% | 1.907 | 6.460 |
+| Carrocería Estándar (Fibra) | 225 | 97 | 864 | 506 | 99,8% | 1.415 | 8.535 |
+| Tapicería de Cuero Premium | 379 | 156 | 1.591 | 896 | 99,8% | 1.576 | 13.409 |
+| Juego de Llantas Vintage Espec. | 524 | 244 | 1.697 | 1.074 | 99,5% | 1.110 | 3.799 |
+| **Total** | | | **6.307** | **3.891** | | **10.418** | **51.363** |
+
+## 3. Nivel de servicio de la política A
+
+El nivel de servicio es la probabilidad de no tener faltantes en un ciclo, P(x < SR). Con la política A va de 99,1% a 99,8%, más que el 95% de la B: como un faltante cuesta el 5% del precio de un auto, a la A le conviene tener más stock de seguridad.
+
+**Tabla 6.** Pedidos y faltantes por año, por componente.
+
+| | Política A | Política B |
+|---|---:|---:|
+| Pedidos por año | 68 a 95 | 204 a 249 |
+| Probabilidad de faltante por ciclo | 0,2% a 0,9% | 5% |
+| Ciclos con faltante por año | 0,2 a 0,7 | 10,2 a 12,5 |
+
+La política B sale tan cara porque el EOQ es chico y hace muchos pedidos por año. Con un 5% de faltante en cada ciclo, espera más de 10 ciclos con faltante por año en cada componente.
+
+## 4. Capacidad de almacén
+
+El inventario de cada componente llega a su máximo, q + SS, cuando entra un pedido. La capacidad mínima de cada política es la suma de (q + SS) × volumen de los seis componentes.
+
+**Tabla 7.** Inventario máximo (unidades) y espacio necesario (m³).
+
+| Componente | Volumen (m³/unidad) | Inventario máximo A | m³ A | Inventario máximo B | m³ B |
+|---|---:|---:|---:|---:|---:|
+| Carrocería Artesanal de Época | 4,00 | 715 | 2.860 | 429 | 1.718 |
+| Motor de Alto Rendimiento V8 | 0,80 | 1.259 | 1.007 | 702 | 562 |
+| Motor de Cilindros en Línea Raro | 0,90 | 795 | 715 | 472 | 424 |
+| Carrocería Estándar (Fibra) | 3,50 | 1.088 | 3.808 | 603 | 2.110 |
+| Tapicería de Cuero Premium | 0,50 | 1.970 | 985 | 1.053 | 526 |
+| Juego de Llantas Vintage Espec. | 0,15 | 2.221 | 333 | 1.318 | 198 |
+| **Total** | | | **9.708** | | **5.537** |
+
+La política A necesita un 75% más de espacio que la B, porque pide de a más unidades y tiene más stock de seguridad. Las dos carrocerías ocupan dos tercios del espacio. Un almacén dimensionado para la B no alcanza para la A; uno dimensionado para la A sirve para las dos.
+
 # Sensibilidad
 
+## 1. Costo de agotamiento
+
+Se varió c2 un 30% hacia abajo y hacia arriba. La política A se volvió a optimizar con cada c2. La B mantiene q y SR, que no dependen de c2, así que su nivel de servicio sigue en 95% y solo cambia su CTE.
+
+**Tabla 8.** CTE total y nivel de servicio según el costo de agotamiento.
+
+| Escenario | CTE A (millones de $) | Cambio | Nivel de servicio A | CTE B (millones de $) | Cambio |
+|---|---:|---:|---:|---:|---:|
+| c2 −30% | 10,06 | −3,5% | 98,7% a 99,7% | 37,74 | −26,5% |
+| c2 base | 10,42 | — | 99,1% a 99,8% | 51,36 | — |
+| c2 +30% | 10,67 | +2,5% | 99,3% a 99,9% | 64,98 | +26,5% |
+
+![Figura 4. CTE anual de las dos políticas según el costo de agotamiento.](../outputs/sensibilidad_c2.png)
+
+El CTE de la política A casi no cambia, porque la política se ajusta: con un c2 más alto aumenta el stock de seguridad y bajan los faltantes. El de la B cambia casi en la misma proporción que c2, porque la mayor parte de su costo son los faltantes.
+
+## 2. Incertidumbre
+
+Se aumentó un 15% el desvío de la demanda durante el lead time y se recalcularon las dos políticas.
+
+**Tabla 9.** Efecto de un aumento del 15% en la incertidumbre.
+
+| | Base | σ +15% | Cambio |
+|---|---:|---:|---:|
+| Stock de seguridad A (unidades) | 6.307 | 7.148 | +13,3% |
+| Stock de seguridad B (unidades) | 3.891 | 4.475 | +15,0% |
+| CTE A (millones de $) | 10,42 | 11,78 | +13,1% |
+| CTE B (millones de $) | 51,36 | 58,95 | +14,8% |
+| Almacén A (m³) | 9.708 | 10.977 | +13,1% |
+| Almacén B (m³) | 5.537 | 6.253 | +12,9% |
+
+Con más incertidumbre, las dos políticas necesitan más stock de seguridad para no tener más faltantes. En la B el SS sube exactamente un 15%, porque es 1,645 · σx. La A lo sube un 13% y mantiene su nivel de servicio entre 99,0% y 99,8%.
+
 # Conclusiones
+
+**Política recomendada: A, óptima por costos.**
+
+- **Costo:** $10,4 millones por año, casi cinco veces menos que la B.
+- **Servicio:** más de 99% de los ciclos sin faltantes, contra 95% de la B.
+- **Robustez:** con c2 ±30% su CTE cambia menos de 3,5%, contra 26,5% de la B. Con un 15% más de incertidumbre, su CTE sube un 13%, contra casi 15% de la B.
+
+**Almacén recomendado: 11.000 m³** para los seis componentes clase A. La política A necesita 9.708 m³ y, con un 15% más de incertidumbre, 10.977 m³; los 11.000 m³ cubren ese escenario.
+
+**Limitaciones:**
+
+- **Solo componentes clase A:** el almacén propuesto no incluye los componentes B y C, que necesitan espacio adicional.
+- **Inventario máximo esperado:** q + SS es un valor esperado. Como q es mucho menor que la demanda durante el lead time, hay varios pedidos en camino a la vez, y en un ciclo de baja demanda el inventario puede superar ese valor.
+- **Datos:** los resultados heredan las limitaciones del pronóstico (sección 5 del Análisis Preliminar), en especial los 29 meses de datos.

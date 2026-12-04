@@ -22,7 +22,7 @@ Informe técnico-ejecutivo: [docs/informe.md](docs/informe.md).
 ├── 01_serie_demanda.ipynb          # serie mensual de demanda
 ├── 02_pronostico.ipynb             # pronóstico de la demanda
 ├── 03_abc_parametros.ipynb         # ABC/XYZ y parámetros de riesgo
-├── 04_politicas.ipynb              # políticas A y B, almacén y sensibilidad (pendiente)
+├── 04_politicas.ipynb              # políticas A y B, almacén y sensibilidad
 └── README.md
 ```
 
@@ -114,6 +114,14 @@ En `03_abc_parametros.ipynb`:
 - La sección 6.5 muestra `True` en la columna `¿cumple?` para los seis componentes.
 
 Además, en `outputs/` aparecen `componentes.csv`, `abc_componentes.png` y `parametros.csv`.
+
+En `04_politicas.ipynb`:
+
+- La sección 3.2 muestra `q* = 90.42 | SR* = 102.42 | CTE = 185.68`, igual que el ejemplo del apunte. Si da error al leer `outputs/parametros.csv`, falta correr el 03.
+- La sección 5 muestra `CTE total, política A: $ 10418439` y `CTE total, política B: $ 51363427`.
+- La sección 9 muestra `Almacén propuesto: 11000 m3`.
+
+Además, en `outputs/` aparecen `politicas.csv`, `sensibilidad.csv` y `sensibilidad_c2.png`.
 
 ## Reglas de trabajo
 

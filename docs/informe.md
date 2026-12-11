@@ -1,22 +1,34 @@
 # Resumen Ejecutivo
 
-Heritage Motors necesita una política de reaprovisionamiento para sus componentes críticos y el tamaño de su nuevo almacén central.
+Heritage Motors necesita decidir cuándo y cuánto pedir de sus componentes más importantes, y qué tamaño debe tener su nuevo almacén central.
 
-Con el método de Winters se pronosticó una demanda de 32.635 autos para los próximos 12 meses: 20.205 Clásicos y 12.430 Vintage. El análisis ABC identificó 6 componentes clase A, que concentran el 81% del valor de uso. Los seis tienen una demanda muy variable (clase Z), así que se gestionan con modelos probabilísticos con stock de seguridad.
+**Qué se hizo**
 
-Para esos seis componentes se compararon dos políticas:
+- **Demanda:** a partir de las ventas de enero de 2003 a mayo de 2005, se estima que en los próximos 12 meses se pedirán 32.635 autos: 20.205 Clásicos y 12.430 Vintage. El pronóstico tiene en cuenta que las ventas suben cada año y que noviembre es siempre el mes más fuerte.
+- **Componentes críticos:** de los 11 componentes, 6 concentran el 81% del dinero que se gasta en piezas. Son los que conviene controlar con más cuidado, y el análisis se centra en ellos.
+- **Incertidumbre:** la demanda de todos los componentes varía mucho de un mes a otro. Por eso es necesario mantener un stock extra de reserva (stock de seguridad) para no quedarse sin piezas.
 
-| | Política A (óptima por costos) | Política B (nivel de servicio del 95%) |
+**Dos formas de reponer el inventario**
+
+Para los 6 componentes críticos se compararon dos políticas. El costo que se muestra es el costo total anual, que suma tres partes: hacer los pedidos, guardar las piezas en el almacén y los faltantes. Un faltante ocurre cuando se agota una pieza y el cliente debe esperar. Se supone que cada faltante le cuesta a la empresa el 5% del precio del auto, que es el descuento que se le da al cliente por la demora.
+
+- **Política A:** calcula, para cada componente, cuánto pedir y cuándo hacerlo para que el costo total sea el más bajo posible.
+- **Política B:** pide cantidades más chicas y más seguido, y mantiene un stock de reserva que alcanza para cubrir la demanda el 95% de las veces.
+
+| | Política A | Política B |
 |---|---:|---:|
-| CTE anual | $10,4 millones | $51,4 millones |
-| Nivel de servicio | 99,1% a 99,8% | 95% |
-| Cambio del CTE con c2 ±30% | −3,5% a +2,5% | ±26,5% |
-| Almacén necesario | 9.708 m³ | 5.537 m³ |
+| Costo total anual | $10,4 millones | $51,4 millones |
+| Pedidos sin faltantes | 99,1% a 99,8% | 95% |
+| Pedidos por año (por componente) | 68 a 95 | 204 a 249 |
+| Espacio de almacén necesario | 9.708 m³ | 5.537 m³ |
+| Cambio del costo si el faltante cuesta 30% menos o 30% más | −3,5% a +2,5% | −26,5% a +26,5% |
 
-**Recomendaciones:**
+La política B sale mucho más cara porque hace muchos pedidos chicos y, aun con su stock de reserva, sufre faltantes en más de 10 pedidos por año en cada componente. Además, su costo depende mucho del valor que se le asigne al faltante, que es el dato más difícil de estimar. En cambio, el costo de la A casi no cambia aunque ese valor se equivoque en un 30%.
 
-- **Política:** la A. Cuesta casi cinco veces menos que la B, da un nivel de servicio más alto y es robusta frente a errores en el costo de agotamiento.
-- **Almacén:** 11.000 m³ para los componentes clase A, que alcanzan para la política A aun con un 15% más de incertidumbre en la demanda.
+**Recomendaciones**
+
+- **Política:** adoptar la A. Cuesta casi cinco veces menos que la B, tiene menos faltantes y no depende de una estimación precisa del costo de un faltante.
+- **Almacén:** 11.000 m³ para los 6 componentes críticos. La política A necesita 9.708 m³, y el tamaño propuesto también alcanza si la demanda resulta un 15% más incierta de lo previsto. Este espacio no incluye los otros 5 componentes, que requieren lugar adicional.
 
 # Análisis Preliminar
 
